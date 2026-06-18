@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FkbDemo.Core
 {
-    internal class QtCoreSyncHelper
+    public class QtCoreSyncHelper : IQtCoreSyncHelper
     {
         public static readonly JobResult EmptyJobResult = new(-1, JobState.Failed, "");
 
