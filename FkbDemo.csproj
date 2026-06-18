@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>FkbDemo</RootNamespace>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <!--
+    将 quantum-sdk-1.0.10.dll 放到项目根目录后，
+    构建时会自动复制到输出目录。
+    DLL 来源：原项目 ImmersiveAiPen\bin\...\quantum-sdk-1.0.10.dll
+  -->
+  <ItemGroup>
+    <None Update="qiracore-sdk-1.5.0.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
