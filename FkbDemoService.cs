@@ -40,8 +40,23 @@ namespace FkbDemo
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         };
 
-        private readonly QtCoreSyncHelper _syncHelper   = new(ModuleDefinitions.QTCore);
-        private readonly QtCoreSyncHelper _streamHelper = new(ModuleDefinitions.QTCoreStream);
+        private readonly IQtCoreSyncHelper _syncHelper;
+        private readonly IQtCoreSyncHelper _streamHelper;
+
+        public FkbDemoService()
+        {
+            _syncHelper   = new QtCoreSyncHelper(ModuleDefinitions.QTCore);
+            _streamHelper = new QtCoreSyncHelper(ModuleDefinitions.QTCoreStream);
+        }
+
+        // 测试专用：注入 fake helper，跳过 native SDK
+        internal FkbDemoService(IQtCoreSyncHelper syncHelper, IQtCoreSyncHelper streamHelper, string sessionId = "")
+        {
+            _syncHelper         = syncHelper;
+            _streamHelper       = streamHelper;
+            _sessionId          = sessionId;
+            _connectLoopStarted = true;   // 防止后台连接循环启动
+        }
 
         // -------------------------------------------------------------------------
         // Initialize + CreateSession
