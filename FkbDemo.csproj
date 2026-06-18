@@ -10,6 +10,11 @@
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
+  <!-- Exclude the unit test sub-project from this project's default compile glob -->
+  <ItemGroup>
+    <Compile Remove="FkbDemo.UnitTests\**" />
+  </ItemGroup>
+
   <!--
     将 quantum-sdk-1.0.10.dll 放到项目根目录后，
     构建时会自动复制到输出目录。
