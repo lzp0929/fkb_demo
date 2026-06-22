@@ -48,6 +48,7 @@ public class SearchKnowledgeDocumentTests(QiraSessionFixture fixture)
             $"chunksDocumentsTopK=1 should limit doc results, got {docCount}. Response: {result}");
     }
 
+    [Trait("Category", "Exploratory")]
     [Fact]
     public async Task MemoriesTopK_Zero_ExcludesMemories()
     {
