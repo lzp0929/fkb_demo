@@ -10,9 +10,10 @@
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
-  <!-- Exclude the unit test sub-project from this project's default compile glob -->
+  <!-- Exclude the unit test sub-projects from this project's default compile glob -->
   <ItemGroup>
     <Compile Remove="FkbDemo.UnitTests\**" />
+    <Compile Remove="FkbDemo.IntegrationTests\**" />
   </ItemGroup>
 
   <!--
