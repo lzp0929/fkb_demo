@@ -44,6 +44,7 @@ static void PrintUsage()
     Console.WriteLine("  dotnet run -- memory-add-image \"C:\\path\\image.jpg\" \"text\"");
     Console.WriteLine("  dotnet run -- memory-restore \"content\" [summary|caption|topic] [superId] [date]");
     Console.WriteLine("  dotnet run -- memory-get 3,4 [fields]");
+    Console.WriteLine("  dotnet run -- memory-get-all");
     Console.WriteLine("  dotnet run -- memory-semantic \"query\"");
     Console.WriteLine("  dotnet run -- document-add-pdf \"C:\\path\\file.pdf\"");
     Console.WriteLine("  dotnet run -- document-list [folderPath]");

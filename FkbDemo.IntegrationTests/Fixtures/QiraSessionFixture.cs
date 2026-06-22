@@ -21,17 +21,17 @@ public class QiraSessionFixture : IAsyncLifetime
         Service = new FkbDemoService();
         await Service.InitializeAsync(TimeSpan.FromSeconds(30));
 
-        // 高相关 memory（3 条，含唯一 token）
-        await Service.AddMemoryTextAsync($"量子计算突破性实验进展 记录A {Token}");
-        await Service.AddMemoryTextAsync($"量子计算突破性实验进展 记录B {Token}");
-        await Service.AddMemoryTextAsync($"量子计算突破性实验进展 记录C {Token}");
+        // 高相关 memory（3 条，含唯一 token，语义域各异以避免去重降排）
+        await Service.AddMemoryTextAsync($"Particle entanglement experiment achieved coherence across 128 qubits {Token}");
+        await Service.AddMemoryTextAsync($"Superconducting qubit array completed error correction benchmark with 99.5% fidelity {Token}");
+        await Service.AddMemoryTextAsync($"Photonic quantum processor solved optimization problem in 3 microseconds {Token}");
 
         // 噪声 memory（5 条，不同语义域，无 token）
-        await Service.AddMemoryTextAsync("今天参加了产品设计评审会议，讨论了新功能优先级排序");
-        await Service.AddMemoryTextAsync("本周健身打卡记录，完成了三次力量训练和两次有氧运动");
-        await Service.AddMemoryTextAsync("阅读了一篇关于机器学习梯度下降优化算法的综述论文");
-        await Service.AddMemoryTextAsync("团队 Q3 目标复盘，整体完成度 85%，延期原因分析");
-        await Service.AddMemoryTextAsync("晚饭做了番茄炒蛋，搭配米饭，味道不错");
+        await Service.AddMemoryTextAsync("Attended a product design review meeting to discuss new feature priorities");
+        await Service.AddMemoryTextAsync("Weekly fitness log: completed three strength training sessions and two cardio workouts");
+        await Service.AddMemoryTextAsync("Read a survey paper on gradient descent optimization algorithms in machine learning");
+        await Service.AddMemoryTextAsync("Team Q3 goal retrospective: overall completion rate 85 percent with delay cause analysis");
+        await Service.AddMemoryTextAsync("Made tomato and egg stir-fry for dinner served with rice, tasted delicious");
 
         // document — generated programmatically, no static asset needed
         var pdfPath = GenerateTestPdf();

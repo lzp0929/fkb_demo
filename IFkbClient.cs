@@ -18,6 +18,8 @@ namespace FkbDemo
 
         Task<string?> GetMemoryAsync(long[] entries, string? fields = null, CancellationToken cancellationToken = default);
 
+        Task<string?> GetAllMemoryAsync(CancellationToken cancellationToken = default);
+
         Task<string?> SearchMemorySemanticAsync(string query, CancellationToken cancellationToken = default);
 
         Task<string?> AddDocumentPdfAsync(string pdfPath, CancellationToken cancellationToken = default);

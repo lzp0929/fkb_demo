@@ -23,6 +23,7 @@ namespace FkbDemo
                 "memory-get" => service.GetMemoryAsync(
                     entries: ParseEntryIds(RequireArg(args, 1, "entries")),
                     fields: args.Length > 2 ? args[2] : null),
+                "memory-get-all" => service.GetAllMemoryAsync(),
                 "memory-semantic" => service.SearchMemorySemanticAsync(RequireArg(args, 1, "query")),
                 "document-add-pdf" => service.AddDocumentPdfAsync(RequireArg(args, 1, "pdfPath")),
                 "document-list" => service.ListDocumentsAsync(args.Length > 1 ? args[1] : null),

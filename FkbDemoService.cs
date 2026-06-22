@@ -256,6 +256,18 @@ namespace FkbDemo
             return SendCommandAndWaitAsync(QTBrainHandler.Fkb_Memory, requestObj, blobs: null, cancellationToken);
         }
 
+        public Task<string?> GetAllMemoryAsync(CancellationToken cancellationToken = default)
+        {
+            var requestObj = new Dictionary<string, object?>
+            {
+                ["handler"] = QTBrainHandler.Fkb_Memory,
+                ["action"] = FkbOperations.GetAllMemory,
+                ["model"] = "lucene_LATC-Srv",
+            };
+
+            return SendCommandAndWaitAsync(QTBrainHandler.Fkb_Memory, requestObj, blobs: null, cancellationToken);
+        }
+
         public Task<string?> SearchMemorySemanticAsync(string query, CancellationToken cancellationToken = default)   //该接口暂不支持
         {
             if (string.IsNullOrWhiteSpace(query))

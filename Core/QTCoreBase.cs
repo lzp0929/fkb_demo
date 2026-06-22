@@ -105,6 +105,7 @@ namespace FkbDemo.Core
     {
         public const string AddMemory = "add_memory";
         public const string GetMemory = "get_memory";
+        public const string GetAllMemory = "get_all_memory";
         public const string RestoreMemory = "restore_memory";
         public const string Semantic = "semantic";                      // 语义搜索该接口未提供，后续根据接口文档补充
         // TODO-FKB: 后续根据接口文档补充其他操作，例如 search_memory、delete_memory
